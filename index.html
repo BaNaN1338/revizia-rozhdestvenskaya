@@ -74,6 +74,10 @@ body.lock{overflow:hidden}
 .tb{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 h1{font-size:19px;line-height:1.15;font-weight:750;letter-spacing:-.02em;margin:0}
 .sub{font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub.shared{color:var(--ok)}
+.sub.shared::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:5px;vertical-align:1px}
+.sub.shared.off{color:var(--muted)}
+.sub.shared.off::before{background:var(--muted)}
 .cnt{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;padding-bottom:1px}
 .cnt b{font-size:16px;color:var(--ink);font-weight:700}
 .mb{flex:0 0 auto;width:34px;height:34px;border:1px solid var(--line);background:var(--card);border-radius:10px;color:var(--muted);font-size:19px;line-height:1;display:grid;place-items:center;margin-left:2px;padding:0 0 4px;align-self:center}
@@ -118,6 +122,10 @@ main{max-width:640px;margin:0 auto;padding:10px 14px calc(var(--footH) + 26px)}
 .l1{display:flex;gap:8px;align-items:flex-start;margin-bottom:9px}
 .nm{flex:1;font-size:15.5px;line-height:1.28;font-weight:500;letter-spacing:-.012em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .un{flex:0 0 auto;font-size:11px;color:var(--muted);background:var(--soft);border-radius:6px;padding:2px 6px;margin-top:2px;text-transform:lowercase}
+.lk{flex:0 0 auto;font-size:10px;line-height:1;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:4px 6px;margin-top:2px;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+.item.locked{border-style:dashed;border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.item.locked .qty{color:var(--muted)}
+.ib:disabled,.zb:disabled{opacity:.4}
 .l2{display:flex;align-items:center;gap:7px}
 .stp{display:flex;align-items:center;gap:2px;background:var(--soft);border-radius:11px;padding:3px}
 .ib{width:36px;height:36px;border:0;background:var(--card);border-radius:8px;font-size:21px;line-height:1;display:grid;place-items:center;color:var(--ink);box-shadow:0 1px 1px rgba(0,0,0,.05);user-select:none;-webkit-user-select:none}
@@ -194,6 +202,18 @@ body.kb main{padding-bottom:30px}
 .mrow svg{flex:0 0 auto;color:var(--muted)}
 .mrow.danger,.mrow.danger svg{color:var(--danger)}
 .mrow small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:1px}
+.tstat{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:650;margin:2px 0 6px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--line);flex:0 0 auto}
+.dot.on{background:var(--ok)}
+.codebox{display:flex;align-items:center;gap:10px;margin:10px 0 8px;padding:12px 14px;background:var(--soft);border-radius:12px}
+.codebox span{font:700 22px/1 ui-monospace,Consolas,monospace;letter-spacing:.18em}
+.codebox button{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 12px;font-size:12.5px;font-weight:600}
+.members{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+.mem{display:flex;align-items:center;gap:8px;font-size:14px}
+.mem small{color:var(--muted);font-size:11px}
+.sync{font-size:12px;color:var(--muted);margin:2px 0 14px}
+.seed{display:flex;align-items:center;gap:9px;font-size:14px;margin:4px 0 16px;color:var(--muted)}
+.seed input{width:18px;height:18px;accent-color:var(--accent)}
 .sheet .sheet-sub{font-size:13.5px;color:var(--muted);line-height:1.45;margin:4px 0 18px}
 .sheet ol{margin:0 0 6px;padding-left:20px;font-size:14.5px;line-height:1.55;color:var(--ink)}
 .sheet ol li{margin-bottom:8px}
@@ -307,6 +327,10 @@ body.kb .toast{bottom:16px}
   <button class="xclose" type="button" aria-label="Закрыть">✕</button>
   <div class="grab"></div>
   <h2>Ещё</h2>
+  <button class="mrow" id="menuTeam" type="button">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span>Команда<small>Личная или общая ревизия на нескольких телефонах</small></span>
+  </button>
   <button class="mrow" id="menuImport" type="button">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>
     <span>Загрузить из файла<small>Восстановить данные из ранее выгруженного .xlsx</small></span>
@@ -322,16 +346,24 @@ body.kb .toast{bottom:16px}
   <p class="fine">Черновик хранится в этом браузере. Перед закрытием страницы выгрузите файл — так данные точно сохранятся.</p>
 </section>
 
+<!-- команда -->
+<section class="sheet" id="sheetTeam" aria-hidden="true">
+  <button class="xclose" type="button" aria-label="Закрыть">✕</button>
+  <div class="grab"></div>
+  <h2>Команда</h2>
+  <div id="teamBody"></div>
+</section>
+
 <!-- помощь -->
 <section class="sheet" id="sheetHelp" aria-hidden="true">
   <button class="xclose" type="button" aria-label="Закрыть">✕</button>
   <div class="grab"></div>
   <h2>Отправка в Telegram</h2>
-  <p class="sheet-sub">Кнопка «Отправить в Telegram» открывает системное меню «Поделиться» — в нём выберите Telegram и нужный чат. Файл уйдёт как обычный документ .xlsx.</p>
+  <p class="sheet-sub">В мини-приложении файл отправляется боту и приходит в чат с ним. Оттуда его можно переслать в любой чат или сохранить на телефон.</p>
   <ol>
     <li>Нажмите «Экспорт .xlsx» внизу экрана.</li>
-    <li>Нажмите «Отправить в Telegram» и выберите чат.</li>
-    <li>Если меню не открылось — файл скачается в «Загрузки». Откройте Telegram, нажмите скрепку и выберите этот файл.</li>
+    <li>Нажмите «Отправить в чат с ботом».</li>
+    <li>Бот пришлёт документ. Перешлите его в нужный чат.</li>
   </ol>
   <button class="ghost" id="helpClose" type="button">Понятно</button>
 </section>
@@ -372,6 +404,11 @@ for (let i = 0; i < ITEMS.length; i++) {
 /* ---- Telegram Mini App ---- */
 const TG = (window.Telegram && window.Telegram.WebApp) || null;
 const IN_TG = !!(TG && TG.initData);
+const MY = (TG && TG.initDataUnsafe && TG.initDataUnsafe.user) || null;
+const MY_ID = MY ? MY.id : 0;
+const MY_NAME = MY ? [MY.first_name, MY.last_name].filter(Boolean).join(' ') : '';
+const ROOM_PTR = 'revizia-room-ptr-v1';
+const ROOM_CACHE = 'revizia-room-cache-v1';
 if (TG) {
   try {
     TG.ready();
@@ -425,7 +462,8 @@ const KEY = 'revizia-rozhdestvenskaya-v1';
 const state = {
   qty: {}, cmt: {},
   who: '', when: '', whenAuto: true,
-  filter: 'all', cat: null
+  filter: 'all', cat: null,
+  mode: 'personal', room: null, roomVersion: 0, members: [], locks: {}, online: true
 };
 let storageOK = true;
 try {
@@ -445,6 +483,12 @@ try {
   }
 } catch (e) { storageOK = false; }
 if (!state.when) { state.when = nowStr(); state.whenAuto = true; }
+if (MY_NAME && !state.who) state.who = MY_NAME;
+
+let personalSnap = { qty: Object.assign({}, state.qty), cmt: Object.assign({}, state.cmt) };
+let pending = new Map();
+let flushTimer = null, pollTimer = null, lockTimer = null, lockRow = null;
+let flushing = false, polling = false;
 
 let saveTimer = null;
 function scheduleSave() {
@@ -455,7 +499,22 @@ function saveNow() {
   clearTimeout(saveTimer);
   if (!storageOK) return;
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    const payload = {
+      qty: state.mode === 'shared' ? personalSnap.qty : state.qty,
+      cmt: state.mode === 'shared' ? personalSnap.cmt : state.cmt,
+      who: state.who, when: state.when, whenAuto: state.whenAuto,
+      filter: state.filter, cat: state.cat
+    };
+    localStorage.setItem(KEY, JSON.stringify(payload));
+    if (state.mode === 'shared' && state.room) {
+      localStorage.setItem(ROOM_CACHE + state.room.id, JSON.stringify({
+        qty: state.qty, cmt: state.cmt, version: state.roomVersion,
+        pending: [...pending.entries()]
+      }));
+      localStorage.setItem(ROOM_PTR, JSON.stringify({ room: state.room }));
+    } else {
+      localStorage.removeItem(ROOM_PTR);
+    }
     saveState.textContent = 'Черновик сохранён в ' + nowTime();
   } catch (e) { storageOK = false; }
 }
@@ -516,7 +575,7 @@ function itemHTML(i) {
   const cmt = state.cmt[row] || '';
   const filled = val !== '';
   return `<article class="item${filled ? ' on' : ''}" data-row="${row}">
-    <div class="l1"><div class="nm">${esc(name)}</div><div class="un">${esc(unit)}</div></div>
+    <div class="l1"><div class="nm">${esc(name)}</div><span class="lk" hidden></span><div class="un">${esc(unit)}</div></div>
     <div class="l2">
       <div class="stp">
         <button class="ib" type="button" data-act="dec" aria-label="Минус один">−</button>
@@ -577,6 +636,7 @@ function render() {
   $$('.cm.open textarea', list).forEach(autoGrow);
   filterDirty = false;
   refreshP.hidden = true;
+  applyLocks();
 }
 
 function autoGrow(ta) {
@@ -611,6 +671,7 @@ function setQty(row, val) {
   updateRowUI(row);
   updateTop();
   markFilterDirty();
+  if (state.mode === 'shared') queueChange(row);
   scheduleSave();
 }
 
@@ -716,13 +777,21 @@ list.addEventListener('click', e => {
   }
   if (act === 'note') {
     const cm = item.querySelector('.cm');
-    cm.classList.toggle('open');
-    if (cm.classList.contains('open')) {
-      const ta = cm.querySelector('textarea');
-      autoGrow(ta);
-      ta.focus();
-      ta.setSelectionRange(ta.value.length, ta.value.length);
-      setTimeout(() => item.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
+    const willOpen = !cm.classList.contains('open');
+    const toggle = () => {
+      cm.classList.toggle('open');
+      if (cm.classList.contains('open')) {
+        const ta = cm.querySelector('textarea');
+        autoGrow(ta);
+        ta.focus();
+        ta.setSelectionRange(ta.value.length, ta.value.length);
+        setTimeout(() => item.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
+      }
+    };
+    if (willOpen && state.mode === 'shared') {
+      acquireLock(row).then(ok => { if (ok) toggle(); });
+    } else {
+      toggle();
     }
   }
 });
@@ -740,6 +809,7 @@ list.addEventListener('input', e => {
     updateRowUI(row);
     updateTop();
     markFilterDirty();
+    if (state.mode === 'shared') queueChange(row);
     scheduleSave();
   } else if (el.classList && el.tagName === 'TEXTAREA') {
     const item = el.closest('.item');
@@ -749,6 +819,7 @@ list.addEventListener('input', e => {
     else state.cmt[row] = v;
     const nb = item.querySelector('.nb');
     if (nb) nb.classList.toggle('has', !!state.cmt[row]);
+    if (state.mode === 'shared') queueChange(row);
     autoGrow(el);
     scheduleSave();
   }
@@ -757,12 +828,32 @@ list.addEventListener('input', e => {
 list.addEventListener('focusin', e => {
   if (e.target.classList && e.target.classList.contains('qty')) {
     const el = e.target;
+    const item = el.closest('.item');
+    if (!item) return;
+    const row = item.dataset.row;
+    if (state.mode === 'shared') {
+      acquireLock(row).then(ok => {
+        if (!ok) { el.blur(); return; }
+        try { el.select(); } catch (err) {}
+        setTimeout(() => item.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250);
+      });
+      return;
+    }
     setTimeout(() => { try { el.select(); } catch (err) {} }, 20);
     setTimeout(() => {
-      const item = el.closest('.item');
-      if (item) item.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      item.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }, 320);
   }
+});
+
+list.addEventListener('focusout', e => {
+  if (state.mode !== 'shared') return;
+  const item = e.target.closest && e.target.closest('.item');
+  if (!item) return;
+  const row = item.dataset.row;
+  setTimeout(() => {
+    if (!item.contains(document.activeElement)) releaseLock(row);
+  }, 80);
 });
 
 list.addEventListener('blur', e => {
@@ -779,6 +870,7 @@ list.addEventListener('blur', e => {
     if (v === '') delete state.qty[row];
     else state.qty[row] = v;
     updateRowUI(row);
+    if (state.mode === 'shared') queueChange(row);
   }
 }, true);
 
@@ -830,6 +922,487 @@ $('#sheetFilter').addEventListener('click', e => {
 });
 filterBtn.addEventListener('click', () => { syncFilterSheet(); openSheet($('#sheetFilter')); });
 syncFilterSheet();
+
+/* ================= общая ревизия ================= */
+function api(path, opts = {}) {
+  if (!TG_API || !TG || !TG.initData) {
+    const err = new Error('not_in_telegram');
+    err.status = 0;
+    return Promise.reject(err);
+  }
+  return fetch(TG_API.replace(/\/+$/, '') + path, {
+    method: opts.method || 'GET',
+    headers: Object.assign({ 'Content-Type': 'application/json', 'X-Init-Data': TG.initData }, opts.headers || {}),
+    body: opts.body
+  }).then(async res => {
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.error || ('HTTP ' + res.status));
+      err.status = res.status;
+      err.body = data;
+      throw err;
+    }
+    return data;
+  });
+}
+
+function queueChange(row) {
+  if (state.mode !== 'shared') return;
+  pending.set(String(row), { qty: state.qty[row] || '', cmt: state.cmt[row] || '' });
+  clearTimeout(flushTimer);
+  flushTimer = setTimeout(flushNow, 600);
+}
+
+function queueRows(rows) {
+  if (state.mode !== 'shared') return;
+  for (const row of rows) {
+    pending.set(String(row), { qty: state.qty[row] || '', cmt: state.cmt[row] || '' });
+  }
+  clearTimeout(flushTimer);
+  flushTimer = setTimeout(flushNow, 600);
+}
+
+async function flushNow() {
+  clearTimeout(flushTimer);
+  if (state.mode !== 'shared' || !pending.size || !IN_TG || !TG_API) return pending.size === 0;
+  if (flushing) return false;
+  flushing = true;
+  const snapshot = new Map(pending);
+  const changes = [...snapshot.entries()].map(([row, v]) => ({ row: +row, qty: v.qty, cmt: v.cmt }));
+  try {
+    const data = await api('/api/room/changes', { method: 'POST', body: JSON.stringify({ changes }) });
+    for (const [row, v] of snapshot) {
+      const cur = pending.get(row);
+      if (cur && cur.qty === v.qty && cur.cmt === v.cmt) pending.delete(row);
+    }
+    if (data.version) state.roomVersion = Math.max(state.roomVersion, data.version);
+    state.online = true;
+    updateRoomBadge();
+    saveNow();
+    return pending.size === 0;
+  } catch (err) {
+    state.online = false;
+    if (err.status === 409 && err.body) {
+      const locked = err.body.locked || {};
+      for (const row of Object.keys(locked)) pending.delete(row);
+      toast('Строки редактируют другие участники — их значения не перезаписаны', 'ОК', null, 5000);
+      setTimeout(() => pollRoom(true), 800);
+    }
+    updateRoomBadge();
+    return false;
+  } finally {
+    flushing = false;
+  }
+}
+
+function updateRowComment(row) {
+  const item = list.querySelector(`.item[data-row="${row}"]`);
+  if (!item) return;
+  const val = state.cmt[row] || '';
+  const ta = item.querySelector('.cm textarea');
+  if (ta && document.activeElement !== ta && ta.value !== val) {
+    ta.value = val;
+    autoGrow(ta);
+  }
+  const cm = item.querySelector('.cm');
+  if (cm) cm.classList.toggle('open', !!val);
+  const nb = item.querySelector('.nb');
+  if (nb) nb.classList.toggle('has', !!val);
+}
+
+function applyRemoteEntries(entries) {
+  if (!entries || !entries.length) return;
+  for (const e of entries) {
+    const row = String(e.row);
+    if (pending.has(row)) continue;
+    const item = list.querySelector(`.item[data-row="${row}"]`);
+    if (item && item.contains(document.activeElement)) continue;
+    if (e.qty !== null && e.qty !== undefined && e.qty !== '') state.qty[row] = String(e.qty);
+    else delete state.qty[row];
+    if (e.cmt) state.cmt[row] = e.cmt;
+    else delete state.cmt[row];
+    updateRowUI(row);
+    if (item) {
+      const inp = item.querySelector('.qty');
+      if (inp) inp.value = state.qty[row] || '';
+    }
+    updateRowComment(row);
+  }
+  updateTop();
+}
+
+async function pollRoom(full) {
+  if (state.mode !== 'shared' || polling || !IN_TG || !TG_API) return;
+  polling = true;
+  try {
+    const data = await api('/api/room?since=' + (full ? 0 : state.roomVersion));
+    state.room = {
+      id: data.room.id,
+      code: data.room.code,
+      name: data.room.name,
+      ownerId: data.room.ownerId
+    };
+    state.roomVersion = data.room.version || 0;
+    state.members = data.members || [];
+    state.locks = {};
+    for (const l of data.locks || []) state.locks[l.row] = l;
+    state.online = true;
+
+    if (full) {
+      const qty = {}, cmt = {};
+      for (const e of data.entries || []) {
+        if (e.qty !== null && e.qty !== '' && e.qty !== undefined) qty[e.row] = String(e.qty);
+        if (e.cmt) cmt[e.row] = e.cmt;
+      }
+      state.qty = qty;
+      state.cmt = cmt;
+      for (const [row, v] of pending) {
+        if (v.qty !== '') state.qty[row] = v.qty;
+        else delete state.qty[row];
+        if (v.cmt) state.cmt[row] = v.cmt;
+        else delete state.cmt[row];
+      }
+      updateTop();
+      render();
+    } else {
+      applyRemoteEntries(data.entries || []);
+      applyLocks();
+    }
+
+    updateRoomBadge();
+    renderTeam();
+    saveNow();
+    if (pending.size) flushNow();
+  } catch (err) {
+    state.online = false;
+    updateRoomBadge();
+    renderTeam();
+    if (err.status === 404) {
+      exitRoom('Общая ревизия больше недоступна — вы в личной');
+    }
+  } finally {
+    polling = false;
+  }
+}
+
+function startPolling() {
+  stopPolling();
+  if (state.mode !== 'shared' || !IN_TG || !TG_API) return;
+  pollTimer = setInterval(() => {
+    if (!document.hidden) pollRoom(false);
+  }, 4000);
+  pollRoom(true);
+}
+
+function stopPolling() {
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = null;
+}
+
+/* ---- мягкие блокировки ---- */
+function applyLocks() {
+  const now = Date.now();
+  $$('.item', list).forEach(item => {
+    const row = item.dataset.row;
+    const l = state.locks[row];
+    const other = !!(l && l.userId !== MY_ID && l.until > now);
+    item.classList.toggle('locked', other);
+    const inp = item.querySelector('.qty');
+    if (inp) inp.readOnly = other;
+    const ta = item.querySelector('.cm textarea');
+    if (ta) ta.readOnly = other;
+    item.querySelectorAll('.ib, .zb').forEach(b => { b.disabled = other; });
+    const badge = item.querySelector('.lk');
+    if (badge) {
+      badge.hidden = !other;
+      badge.textContent = other ? l.name : '';
+    }
+    if (other && item.contains(document.activeElement)) {
+      try { document.activeElement.blur(); } catch (e) {}
+    }
+  });
+}
+
+async function acquireLock(row) {
+  if (state.mode !== 'shared' || !IN_TG) return true;
+  if (lockRow && lockRow !== row) releaseLock(lockRow);
+  clearInterval(lockTimer);
+  try {
+    const data = await api('/api/room/lock', { method: 'POST', body: JSON.stringify({ row: +row, kind: 'row' }) });
+    if (!data.ok && data.locked) {
+      state.locks[row] = { userId: -1, name: data.by, until: data.until || Date.now() + 30000, kind: 'row' };
+      applyLocks();
+      toast('Строку редактирует ' + data.by, 'ОК', null, 3200);
+      return false;
+    }
+    state.locks[row] = { userId: MY_ID, name: MY_NAME || 'вы', until: data.until, kind: 'row' };
+    lockRow = row;
+    lockTimer = setInterval(() => {
+      if (!lockRow) return;
+      api('/api/room/lock', { method: 'POST', body: JSON.stringify({ row: +lockRow, kind: 'row' }) })
+        .then(d => {
+          if (d && d.ok) state.locks[lockRow] = { userId: MY_ID, name: MY_NAME || 'вы', until: d.until, kind: 'row' };
+        })
+        .catch(() => {});
+    }, 10000);
+    return true;
+  } catch (e) {
+    return true;
+  }
+}
+
+function releaseLock(row) {
+  if (!row) return;
+  if (lockRow === row) {
+    lockRow = null;
+    clearInterval(lockTimer);
+    lockTimer = null;
+  }
+  const l = state.locks[row];
+  if (l && l.userId === MY_ID) delete state.locks[row];
+  api('/api/room/unlock', { method: 'POST', body: JSON.stringify({ row: +row }) }).catch(() => {});
+  applyLocks();
+}
+
+/* ---- вход/выход ---- */
+function restoreRoomPointer() {
+  if (!IN_TG || !TG_API) return;
+  try {
+    const ptr = JSON.parse(localStorage.getItem(ROOM_PTR) || 'null');
+    if (!ptr || !ptr.room || !ptr.room.id) return;
+    const cache = JSON.parse(localStorage.getItem(ROOM_CACHE + ptr.room.id) || 'null');
+    if (!cache) return;
+    state.mode = 'shared';
+    state.room = ptr.room;
+    state.qty = cache.qty || {};
+    state.cmt = cache.cmt || {};
+    state.roomVersion = cache.version || 0;
+    if (Array.isArray(cache.pending)) {
+      for (const [row, v] of cache.pending) pending.set(String(row), v);
+    }
+  } catch (e) {}
+}
+
+function updateRoomBadge() {
+  const sub = document.querySelector('.hdr .sub');
+  if (!sub) return;
+  if (state.mode === 'shared' && state.room) {
+    sub.textContent = 'Общая · ' + state.room.name;
+    sub.classList.add('shared');
+    sub.classList.toggle('off', !state.online);
+  } else {
+    sub.textContent = 'Рождественская · Весь товар';
+    sub.classList.remove('shared', 'off');
+  }
+}
+
+function enterRoom(data) {
+  if (state.mode === 'personal') {
+    personalSnap = { qty: Object.assign({}, state.qty), cmt: Object.assign({}, state.cmt) };
+  }
+  state.mode = 'shared';
+  state.room = {
+    id: data.room.id,
+    code: data.room.code,
+    name: data.room.name,
+    ownerId: data.room.ownerId
+  };
+  state.roomVersion = data.room.version || 0;
+  state.members = data.members || [];
+  state.locks = {};
+  for (const l of data.locks || []) state.locks[l.row] = l;
+  state.online = true;
+  const qty = {}, cmt = {};
+  for (const e of data.entries || []) {
+    if (e.qty !== null && e.qty !== '' && e.qty !== undefined) qty[e.row] = String(e.qty);
+    if (e.cmt) cmt[e.row] = e.cmt;
+  }
+  state.qty = qty;
+  state.cmt = cmt;
+  pending.clear();
+  updateRoomBadge();
+  updateTop();
+  render();
+  saveNow();
+  startPolling();
+}
+
+function exitRoom(message) {
+  stopPolling();
+  clearInterval(lockTimer);
+  lockTimer = null;
+  lockRow = null;
+  if (state.room) {
+    try { localStorage.removeItem(ROOM_CACHE + state.room.id); } catch (e) {}
+  }
+  state.mode = 'personal';
+  state.room = null;
+  state.members = [];
+  state.locks = {};
+  state.roomVersion = 0;
+  state.online = true;
+  state.qty = Object.assign({}, personalSnap.qty);
+  state.cmt = Object.assign({}, personalSnap.cmt);
+  pending.clear();
+  updateRoomBadge();
+  updateTop();
+  render();
+  renderTeam();
+  saveNow();
+  if (message) toast(message);
+}
+
+async function doLeaveRoom() {
+  await flushNow();
+  try { await api('/api/room/leave', { method: 'POST' }); } catch (e) {}
+  exitRoom('Вы вернулись в личную ревизию');
+}
+
+/* ---- экран «Команда» ---- */
+function renderTeam() {
+  const box = $('#teamBody');
+  if (!box) return;
+
+  if (!IN_TG || !TG_API) {
+    box.innerHTML = '<div class="tstat">Личная ревизия</div>' +
+      '<p class="hint">Общая ревизия работает в Telegram-боте: откройте бота и нажмите «Ревизия». В браузере доступна только личная ревизия.</p>';
+    return;
+  }
+
+  if (state.mode === 'shared' && state.room) {
+    const now = Date.now();
+    const mems = state.members.map(m => {
+      const online = now - m.lastSeen < 40000;
+      const me = m.userId === MY_ID ? '<small>вы</small>' : '';
+      const owner = m.userId === state.room.ownerId ? '<small>владелец</small>' : '';
+      return `<div class="mem"><span class="dot ${online ? 'on' : ''}"></span><span>${esc(m.name)}</span>${me}${owner}</div>`;
+    }).join('');
+    box.innerHTML = `<div class="tstat"><span class="dot ${state.online ? 'on' : ''}"></span>Общая ревизия «${esc(state.room.name)}»</div>
+      <div class="codebox"><span>${esc(state.room.code)}</span><button type="button" data-team="copy">Скопировать</button></div>
+      <p class="hint">Передайте код тем, кто заполняет вместе с вами. Кто ввёл код — видит и меняет этот же список.</p>
+      <div class="members">${mems || '<div class="mem">Пока никого</div>'}</div>
+      <div class="sync">${state.online ? 'Синхронизировано' : 'Нет связи — изменения сохранятся позже'}</div>
+      <button class="primary" type="button" data-team="leave">Покинуть общую ревизию</button>`;
+    return;
+  }
+
+  box.innerHTML = `<div class="tstat">Личная ревизия</div>
+    <p class="hint">Черновик хранится только на этом телефоне. Чтобы заполнять вместе, создайте общую ревизию и передайте код коллегам.</p>
+    <button class="primary" type="button" data-team="create">Создать общую ревизию</button>
+    <button class="ghost" type="button" data-team="join">Присоединиться по коду</button>`;
+}
+
+function teamCreateForm() {
+  const box = $('#teamBody');
+  if (!box) return;
+  box.innerHTML = `<div class="tstat">Новая общая ревизия</div>
+    <label class="field"><span>Название</span><input id="teamName" type="text" maxlength="60" value="Общая ревизия"></label>
+    <label class="seed"><input id="teamSeed" type="checkbox" checked> Перенести мои текущие значения</label>
+    <button class="primary" type="button" data-team="createGo">Создать</button>
+    <button class="ghost" type="button" data-team="back">Назад</button>`;
+  const inp = $('#teamName');
+  if (inp) inp.focus();
+}
+
+function teamJoinForm() {
+  const box = $('#teamBody');
+  if (!box) return;
+  box.innerHTML = `<div class="tstat">Присоединиться</div>
+    <label class="field"><span>Код из 6 символов</span><input id="teamCode" type="text" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="K7M2Q9" style="text-transform:uppercase;letter-spacing:.18em;font-weight:600"></label>
+    <p class="fine" id="teamErr" style="color:var(--danger);min-height:16px;margin:-4px 0 8px"></p>
+    <button class="primary" type="button" data-team="joinGo">Присоединиться</button>
+    <button class="ghost" type="button" data-team="back">Назад</button>`;
+  const inp = $('#teamCode');
+  if (inp) inp.focus();
+}
+
+async function doCreateRoom(btn) {
+  const name = (($('#teamName') && $('#teamName').value) || '').trim() || 'Общая ревизия';
+  const withSeed = !$('#teamSeed') || $('#teamSeed').checked;
+  const seed = [];
+  if (withSeed) {
+    for (const [row, qty] of Object.entries(state.qty)) {
+      if (qty === '') continue;
+      seed.push({ row: +row, qty, cmt: state.cmt[row] || '' });
+    }
+  }
+  const old = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Создаю…';
+  try {
+    const data = await api('/api/room/create', { method: 'POST', body: JSON.stringify({ name, seed }) });
+    enterRoom(data);
+    toast('Общая ревизия создана. Передайте код коллегам.');
+    renderTeam();
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = old;
+    toast(err.message === 'db_not_configured' ? 'В Cloudflare не подключена база D1' : 'Не удалось создать: ' + err.message, 'ОК', null, 5000);
+  }
+}
+
+async function doJoinRoom(btn) {
+  const code = (($('#teamCode') && $('#teamCode').value) || '').trim().toUpperCase();
+  const errEl = $('#teamErr');
+  if (code.length !== 6) {
+    if (errEl) errEl.textContent = 'Введите код из 6 символов';
+    return;
+  }
+  const old = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Подключаюсь…';
+  try {
+    const data = await api('/api/room/join', { method: 'POST', body: JSON.stringify({ code }) });
+    enterRoom(data);
+    toast('Вы в общей ревизии');
+    renderTeam();
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = old;
+    const msg = err.message === 'room_not_found'
+      ? 'Комната с таким кодом не найдена'
+      : err.message === 'db_not_configured'
+        ? 'В Cloudflare не подключена база D1'
+        : 'Не удалось: ' + err.message;
+    if (errEl) errEl.textContent = msg;
+    else toast(msg);
+  }
+}
+
+$('#teamBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-team]');
+  if (!b) return;
+  const act = b.dataset.team;
+  if (act === 'create') return teamCreateForm();
+  if (act === 'join') return teamJoinForm();
+  if (act === 'back') return renderTeam();
+  if (act === 'createGo') return doCreateRoom(b);
+  if (act === 'joinGo') return doJoinRoom(b);
+  if (act === 'copy') {
+    const code = state.room ? state.room.code : '';
+    if (!code) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(() => toast('Код скопирован')).catch(() => toast('Код: ' + code));
+    } else {
+      toast('Код: ' + code);
+    }
+    return;
+  }
+  if (act === 'leave') {
+    openConfirm(
+      'Покинуть общую ревизию?',
+      'Вы вернётесь к своей личной ревизии. Общая останется у остальных участников.',
+      'Покинуть',
+      () => doLeaveRoom(),
+      true
+    );
+  }
+});
+
+$('#menuTeam').addEventListener('click', () => {
+  renderTeam();
+  openSheet($('#sheetTeam'));
+});
 
 /* ================= экспорт ================= */
 const sheetExport = $('#sheetExport');
@@ -1039,6 +1612,14 @@ whoInp.addEventListener('input', () => { state.who = whoInp.value; scheduleSave(
 whenInp.addEventListener('input', () => { state.when = whenInp.value; state.whenAuto = false; scheduleSave(); });
 
 async function doExport(share) {
+  if (state.mode === 'shared') {
+    const clean = await flushNow();
+    if (clean && state.online) {
+      await pollRoom(true);
+    } else if (pending.size) {
+      toast('Нет связи: часть изменений не попала в общую ревизию. Файл собран из сохранённого.', 'ОК', null, 5500);
+    }
+  }
   const blob = buildFile();
   const fileName = exportFileName();
 
@@ -1198,7 +1779,15 @@ async function importFile(file) {
 }
 
 const fileInp = $('#fileInp');
-$('#menuImport').addEventListener('click', () => { closeSheet(); fileInp.click(); });
+$('#menuImport').addEventListener('click', () => {
+  if (state.mode === 'shared') {
+    closeSheet();
+    toast('Импорт доступен в личной ревизии');
+    return;
+  }
+  closeSheet();
+  fileInp.click();
+});
 $('#fileInp').addEventListener('change', () => {
   const f = fileInp.files && fileInp.files[0];
   fileInp.value = '';
@@ -1209,6 +1798,11 @@ $('#fileInp').addEventListener('change', () => {
 $('#menuHelp').addEventListener('click', () => { closeSheet(); setTimeout(() => openSheet($('#sheetHelp')), 120); });
 $('#helpClose').addEventListener('click', closeSheet);
 $('#menuReset').addEventListener('click', () => {
+  if (state.mode === 'shared') {
+    closeSheet();
+    toast('В общей ревизии сброс недоступен. Выйти из неё можно в разделе «Команда».', 'ОК', null, 4500);
+    return;
+  }
   closeSheet();
   setTimeout(() => {
     openConfirm('Сбросить данные?', 'Все введённые количества и комментарии будут удалены. Отменить можно сразу после сброса.', 'Сбросить', () => {
@@ -1235,14 +1829,18 @@ $('#catZero').addEventListener('click', () => { closeSheet(); bulkCat(catIndex, 
 $('#catClear').addEventListener('click', () => { closeSheet(); bulkCat(catIndex, 'clear'); });
 function bulkCat(ci, mode) {
   const snap = Object.assign({}, state.qty);
+  const rows = byCat[ci].map(i => ITEMS[i][0]);
   for (const i of byCat[ci]) {
     const row = ITEMS[i][0];
     if (mode === 'zero') state.qty[row] = '0';
     else delete state.qty[row];
   }
+  if (state.mode === 'shared') queueRows(rows);
   saveNow(); updateTop(); render();
   toast(mode === 'zero' ? 'Заполнено нулями: ' + CATS[ci] : 'Очищено: ' + CATS[ci], 'Вернуть', () => {
-    state.qty = snap; saveNow(); updateTop(); render();
+    state.qty = snap;
+    if (state.mode === 'shared') queueRows(rows);
+    saveNow(); updateTop(); render();
   });
 }
 
@@ -1326,12 +1924,19 @@ if (window.visualViewport) {
 }
 
 window.addEventListener('pagehide', saveNow);
-document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) saveNow();
+  else if (state.mode === 'shared') pollRoom(false);
+});
 
 /* ================= старт ================= */
+restoreRoomPointer();
 buildChips();
 updateTop();
 render();
+updateRoomBadge();
+renderTeam();
+if (state.mode === 'shared') startPolling();
 if (!storageOK) {
   saveState.textContent = 'Браузер не сохраняет черновик — выгрузите файл';
   saveState.style.color = 'var(--danger)';
@@ -1342,7 +1947,7 @@ if (initialFilled > 0) {
 }
 
 /* для отладки/проверки */
-window.__rev = { state, buildFile, buildSheet, zipBlob, decodeB64, importFile };
+window.__rev = { state, buildFile, buildSheet, zipBlob, decodeB64, importFile, api, pollRoom, flushNow };
 })();
 </script>
 </body>
