@@ -104,6 +104,22 @@ h1{font-size:19px;line-height:1.15;font-weight:750;letter-spacing:-.02em;margin:
 
 /* ---------- list ---------- */
 main{max-width:640px;margin:0 auto;padding:10px 14px calc(var(--footH) + 26px)}
+.tb-card{position:relative;background:var(--card);border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));border-radius:14px;padding:12px 12px 12px;margin:0 0 10px;box-shadow:var(--shadow)}
+.tb-x{position:absolute;top:4px;right:4px;width:28px;height:28px;border:0;background:none;color:var(--muted);font-size:13px;line-height:1}
+.tb-head{display:flex;gap:11px;align-items:center;padding-right:22px}
+.tb-ic{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.tb-txt{min-width:0}
+.tb-txt b{display:block;font-size:15px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.tb-txt span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.3}
+.tb-actions{display:flex;gap:10px;align-items:center;margin-top:11px}
+.tb-btn{flex:1;height:42px;border:0;border-radius:11px;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:700}
+.tb-btn:active{transform:scale(.99);filter:brightness(.97)}
+.tb-link{border:0;background:none;color:var(--accent);font-size:13px;font-weight:650;padding:0 2px;white-space:nowrap}
+.tb-room{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid color-mix(in srgb,var(--ok) 30%,var(--line));border-radius:12px;padding:9px 10px 9px 12px;margin:0 0 10px}
+.tb-rt{flex:1;min-width:0}
+.tb-rt b{display:block;font-size:13.5px;font-weight:650;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-rt span{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.tb-room > button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;padding:7px 11px;font-size:12px;font-weight:650;white-space:nowrap}
 .sec{
   position:sticky;top:var(--hdrH);z-index:20;
   display:flex;align-items:center;gap:8px;
@@ -265,7 +281,10 @@ body.kb .toast{bottom:16px}
   </div>
 </header>
 
-<main id="list" aria-live="polite"></main>
+<main>
+  <div id="teamBanner"></div>
+  <div id="list" aria-live="polite"></div>
+</main>
 
 <div class="refreshp" id="refreshP" hidden>Обновить список</div>
 
@@ -409,6 +428,7 @@ const MY_ID = MY ? MY.id : 0;
 const MY_NAME = MY ? [MY.first_name, MY.last_name].filter(Boolean).join(' ') : '';
 const ROOM_PTR = 'revizia-room-ptr-v1';
 const ROOM_CACHE = 'revizia-room-cache-v1';
+const BANNER_KEY = 'revizia-banner-hidden-v1';
 if (TG) {
   try {
     TG.ready();
@@ -1185,16 +1205,88 @@ function restoreRoomPointer() {
 
 function updateRoomBadge() {
   const sub = document.querySelector('.hdr .sub');
-  if (!sub) return;
-  if (state.mode === 'shared' && state.room) {
-    sub.textContent = 'Общая · ' + state.room.name;
-    sub.classList.add('shared');
-    sub.classList.toggle('off', !state.online);
-  } else {
-    sub.textContent = 'Рождественская · Весь товар';
-    sub.classList.remove('shared', 'off');
+  if (sub) {
+    if (state.mode === 'shared' && state.room) {
+      sub.textContent = 'Общая · ' + state.room.name;
+      sub.classList.add('shared');
+      sub.classList.toggle('off', !state.online);
+    } else {
+      sub.textContent = 'Рождественская · Весь товар';
+      sub.classList.remove('shared', 'off');
+    }
   }
+  renderTeamBanner();
 }
+
+function plural(n, one, few, many) {
+  const a = Math.abs(n) % 100;
+  const b = a % 10;
+  if (a > 10 && a < 20) return many;
+  if (b > 1 && b < 5) return few;
+  if (b === 1) return one;
+  return many;
+}
+
+function renderTeamBanner() {
+  const box = $('#teamBanner');
+  if (!box) return;
+  let html = '';
+  if (!IN_TG || !TG_API) {
+    html = '';
+  } else if (state.mode === 'shared' && state.room) {
+    const n = state.members.length || 1;
+    html = `<div class="tb-room">
+      <span class="dot ${state.online ? 'on' : ''}"></span>
+      <div class="tb-rt"><b>${esc(state.room.name)}</b><span>${n} ${plural(n, 'участник', 'участника', 'участников')} · общая ревизия</span></div>
+      <button type="button" data-team-banner="team">Команда</button>
+    </div>`;
+  } else {
+    let hidden = false;
+    try { hidden = localStorage.getItem(BANNER_KEY) === '1'; } catch (e) {}
+    if (!hidden) {
+      html = `<div class="tb-card">
+        <button class="tb-x" type="button" data-team-banner="hide" aria-label="Скрыть">✕</button>
+        <div class="tb-head">
+          <div class="tb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="tb-txt"><b>Заполняете вместе?</b><span>Создайте общую ревизию — коллеги подключатся по коду.</span></div>
+        </div>
+        <div class="tb-actions">
+          <button class="tb-btn" type="button" data-team-banner="create">Создать общую ревизию</button>
+          <button class="tb-link" type="button" data-team-banner="join">По коду</button>
+        </div>
+      </div>`;
+    }
+  }
+  if (box.__html === html) return;
+  box.__html = html;
+  box.innerHTML = html;
+}
+
+$('#teamBanner').addEventListener('click', e => {
+  const b = e.target.closest('[data-team-banner]');
+  if (!b) return;
+  const act = b.dataset.teamBanner;
+  if (act === 'hide') {
+    try { localStorage.setItem(BANNER_KEY, '1'); } catch (e) {}
+    renderTeamBanner();
+    return;
+  }
+  if (act === 'team') {
+    renderTeam();
+    openSheet($('#sheetTeam'));
+    return;
+  }
+  if (act === 'create') {
+    teamCreateForm();
+    openSheet($('#sheetTeam'));
+    return;
+  }
+  if (act === 'join') {
+    teamJoinForm();
+    openSheet($('#sheetTeam'));
+    return;
+  }
+});
 
 function enterRoom(data) {
   if (state.mode === 'personal') {
@@ -1298,7 +1390,7 @@ function teamCreateForm() {
   box.innerHTML = `<div class="tstat">Новая общая ревизия</div>
     <label class="field"><span>Название</span><input id="teamName" type="text" maxlength="60" value="Общая ревизия"></label>
     <label class="seed"><input id="teamSeed" type="checkbox" checked> Перенести мои текущие значения</label>
-    <button class="primary" type="button" data-team="createGo">Создать</button>
+    <button class="primary" type="button" data-team="createGo">Создать комнату</button>
     <button class="ghost" type="button" data-team="back">Назад</button>`;
   const inp = $('#teamName');
   if (inp) inp.focus();
