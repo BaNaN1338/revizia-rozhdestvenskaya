@@ -427,6 +427,8 @@ const MY_ID = MY ? MY.id : 0;
 const MY_NAME = MY ? [MY.first_name, MY.last_name].filter(Boolean).join(' ') : '';
 const ROOM_PTR = 'revizia-room-ptr-v1';
 const ROOM_CACHE = 'revizia-room-cache-v1';
+const CATALOG_KEY = 'revizia-catalog-v1';
+const CATALOG_ID = 'shift-367-3';
 if (TG) {
   try {
     TG.ready();
@@ -1182,7 +1184,30 @@ function releaseLock(row) {
   applyLocks();
 }
 
-/* ---- вход/выход ---- */
+function migrateCatalog() {
+  if (!storageOK) return;
+  try {
+    if (localStorage.getItem(CATALOG_KEY) === CATALOG_ID) return;
+    const shift = obj => {
+      const out = {};
+      for (const [key, value] of Object.entries(obj || {})) {
+        const n = Number(key);
+        out[Number.isFinite(n) && n >= 367 ? String(n + 3) : key] = value;
+      }
+      return out;
+    };
+    state.qty = shift(state.qty);
+    state.cmt = shift(state.cmt);
+    personalSnap = { qty: Object.assign({}, state.qty), cmt: Object.assign({}, state.cmt) };
+    localStorage.setItem(KEY, JSON.stringify({
+      qty: state.qty, cmt: state.cmt,
+      who: state.who, when: state.when, whenAuto: state.whenAuto,
+      filter: state.filter, cat: state.cat
+    }));
+    localStorage.setItem(CATALOG_KEY, CATALOG_ID);
+  } catch (e) {}
+}
+
 function restoreRoomPointer() {
   if (!IN_TG || !TG_API) return;
   try {
@@ -2010,6 +2035,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ================= старт ================= */
+migrateCatalog();
 restoreRoomPointer();
 buildChips();
 updateTop();
